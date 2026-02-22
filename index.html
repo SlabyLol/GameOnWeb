@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameOnWeb</title>
+<style>
+  body { font-family: sans-serif; text-align: center; margin: 20px; }
+  #loader { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .game-btn { padding: 10px 15px; border: 1px solid #333; cursor: pointer; width: 120px; }
+  #game-container { margin-top: 20px; }
+  canvas { border: 1px solid #333; }
+</style>
+</head>
+<body>
+
+<h1>GameOnWeb</h1>
+
+<div id="loader"></div>
+<div id="game-container"></div>
+
+<script>
+const games = [
+  "MazeRunner", "PixelShooter", "BlockStack", "FlappyClone", "MemoryMatch",
+  "ColorTap", "SnakeGame", "NumberPuzzle", "BrickBreaker", "AsteroidDodge",
+  "JumpBall", "CatchTheFruits", "WordScramble", "ShapeShift", "ReactionTest",
+  "BalloonPop", "CoinCollector", "PlatformerMini", "FishingFun", "ZombieDash"
+];
+
+const loader = document.getElementById('loader');
+const container = document.getElementById('game-container');
+
+// Create buttons for all games
+games.forEach(game => {
+  const btn = document.createElement('div');
+  btn.className = 'game-btn';
+  btn.innerText = game;
+  btn.onclick = () => startGame(game);
+  loader.appendChild(btn);
+});
+
+// Basic game switching logic
+function startGame(name) {
+  container.innerHTML = ''; // clear previous game
+  const canvas = document.createElement('canvas');
+  canvas.width = window.innerWidth * 0.9;
+  canvas.height = window.innerHeight * 0.6;
+  container.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+
+  // Switch based on game name
+  switch(name) {
+    case "MazeRunner":
+      ctx.fillStyle = "lightblue";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "black";
+      ctx.font = "30px sans-serif";
+      ctx.fillText("MazeRunner Game!", 50, 50);
+      break;
+
+    case "FlappyClone":
+      ctx.fillStyle = "skyblue";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "yellow";
+      ctx.beginPath();
+      ctx.arc(100, canvas.height/2, 20, 0, 2*Math.PI);
+      ctx.fill();
+      ctx.fillStyle = "black";
+      ctx.fillText("Tap to Flap!", 50, 50);
+      break;
+
+    case "SnakeGame":
+      ctx.fillStyle = "green";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "black";
+      ctx.fillText("Snake Game!", 50, 50);
+      break;
+
+    default:
+      ctx.fillStyle = "lightgray";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "black";
+      ctx.fillText(name + " coming soon!", 50, 50);
+  }
+}
+</script>
+
+</body>
+</html>
